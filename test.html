@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="UTF-8">
+<title>تست اتصال ایتا</title>
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+<body style="font-family:sans-serif;padding:25px">
+<h3>آزمایش SDK ایتا</h3>
+<pre id="result">در حال بررسی...</pre>
+<script>
+setTimeout(() => {
+  const w = window.Eitaa?.WebApp;
+  const result = {
+    sdk: !!w,
+    hash: location.hash,
+    initData: w?.initData || "",
+    user: w?.initDataUnsafe?.user || null,
+    platform: w?.platform || ""
+  };
+  document.getElementById("result").textContent =
+    JSON.stringify(result, null, 2);
+}, 500);
+</script>
+</body>
+</html>
