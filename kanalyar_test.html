@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایش اتصال ایتا</title>
+</head>
+<body style="font-family:sans-serif;padding:22px">
+<h3>آزمایش دریافت خودکار اعضا</h3>
+<button id="test" style="padding:13px 22px">دریافت تعداد اعضا</button>
+<pre id="result" style="white-space:pre-wrap;line-height:2"></pre>
+<script>
+document.getElementById('test').onclick = async () => {
+ const out = document.getElementById('result');
+ out.textContent = 'در حال اتصال به ایتا...';
+ try {
+   const r = await fetch('https://eitaa.com/Heyati_Plus', {
+     method:'GET',
+     mode:'cors',
+     cache:'no-store'
+   });
+   const html = await r.text();
+   const m = html.match(/data-participants_count=["'](\d+)["']/);
+   out.textContent = m
+     ? 'اتصال موفق!\nتعداد اعضا: ' + Number(m[1]).toLocaleString('fa-IR')
+     : 'صفحه دریافت شد، اما تعداد اعضا پیدا نشد.';
+ } catch(e) {
+   out.textContent = 'اتصال مستقیم از مرورگر مسدود شد:\n' + e.message;
+ }
+};
+</script>
+</body>
+</html>
