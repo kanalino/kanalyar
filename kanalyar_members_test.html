@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تست دریافت اعضای ایتا</title>
+<style>
+body{font-family:sans-serif;background:#fff8f1;padding:24px;color:#292929}
+button{background:#f47721;color:white;border:0;border-radius:12px;padding:14px;width:100%;font-size:16px}
+#result{background:#f2f2f2;padding:16px;border-radius:12px;margin-top:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h3>آزمایش دریافت تعداد اعضای کانال</h3>
+<p>کانال آزمایشی: @Eitanz</p>
+<button onclick="test()">شروع آزمایش</button>
+<div id="result">آماده آزمایش</div>
+<script>
+async function test(){
+ const box=document.getElementById('result');
+ box.textContent='در حال اتصال به ایتا...';
+ try{
+  const response=await fetch('https://eitaa.com/Eitanz',{cache:'no-store'});
+  const html=await response.text();
+  const match=html.match(/data-participants_count=["'](\d+)["']/i);
+  box.textContent='وضعیت اتصال: '+response.status+'\n'+
+   'حجم پاسخ: '+html.length+'\n'+
+   'تعداد اعضا: '+(match?match[1]:'در پاسخ پیدا نشد');
+ }catch(error){
+  box.textContent='خطای دریافت اطلاعات:\n'+error.name+'\n'+error.message;
+ }
+}
+</script>
+</body>
+</html>
